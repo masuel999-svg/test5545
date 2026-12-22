@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار تحديد المستوى في اللغة الإنجليزية | إعداد د. محسن الكاشف</title>
+  <style>
+    /* =========================
+       Design Tokens & Variables
+       ========================= */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #1e3a8a;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-50: #f0fdfa;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --green-600: #16a34a;
+      --green-50: #f0fdf4;
+      --green-200: #bbf7d0;
+      --red-600: #dc2626;
+      --red-50: #fef2f2;
+      --red-200: #fecaca;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--slate-100);
+      color: var(--navy-900);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* =========================
+       Sticky Progress Bar
+       ========================= */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-md);
+      border-bottom: 2px solid var(--teal-600);
+    }
+
+    .sticky-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-info {
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s;
+    }
+
+    .quick-nav a:hover {
+      background: var(--teal-600);
+      color: #fff;
+    }
+
+    /* =========================
+       Layout Container & Header
+       ========================= */
+    .container {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 58%, var(--teal-700) 100%);
+      color: #fff;
+      padding: 36px 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.4vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .meta-pill {
+      background: rgba(15, 23, 42, 0.35);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .reassure-box {
+      max-width: 720px;
+      margin: 18px auto 22px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 18px 22px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: #f8fafc;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(20, 184, 166, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(20, 184, 166, 0.5);
+    }
+
+    .hidden-test {
+      display: none;
+    }
+
+    /* =========================
+       Cards & Layout
+       ========================= */
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--slate-200);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--navy-800);
+      font-size: 0.96rem;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--navy-900);
+      background: var(--slate-50);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .text-input:focus,
+    .writing-area:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--slate-200);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy-700);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      background: var(--navy-700);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .section-desc {
+      color: var(--slate-700);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      background: var(--teal-50);
+      border-right: 4px solid var(--teal-600);
+      padding: 12px 16px;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       Section Header Badges
+       ========================= */
+    .badge-sm {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--navy-700);
+    }
+    .badge-teal { background: var(--teal-600); }
+    .badge-dark { background: var(--navy-800); }
+
+    .level-A1 { background: linear-gradient(90deg, #0284c7, #0369a1); }
+    .level-A2 { background: linear-gradient(90deg, #0d9488, #0f766e); }
+    .level-B1 { background: linear-gradient(90deg, #2563eb, #1e40af); }
+    .level-B2 { background: linear-gradient(90deg, #1e293b, #0f172a); }
+
+    .badge-sm {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .badge-A1 { background: #0284c7; }
+    .badge-A2 { background: #0d9488; }
+    .badge-B1 { background: #2563eb; }
+    .badge-B2 { background: #1e293b; }
+
+    /* =========================
+       MCQ Question Items
+       ========================= */
+    .q-item {
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-item.correct {
+      border-color: var(--green-600);
+      background: var(--green-50);
+    }
+
+    .q-item.incorrect {
+      border-color: var(--red-600);
+      background: var(--red-50);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .q-text {
+      direction: ltr;
+      text-align: left;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      direction: ltr;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--slate-50);
+      transition: all 0.15s ease;
+      font-size: 0.96rem;
+      text-align: left;
+    }
+
+    .option-label:hover {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--teal-600);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .option-label.selected {
+      border-color: var(--navy-700);
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    .option-label.is-correct-choice {
+      border-color: var(--green-600);
+      background: var(--green-200);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-label.is-wrong-choice {
+      border-color: var(--red-600);
+      background: var(--red-200);
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+      direction: rtl;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-ok {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .feedback-err {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .feedback-en {
+      direction: ltr;
+      display: inline-block;
+      font-weight: 700;
+      unicode-bidi: embed;
+    }
+
+    /* =========================
+       Error Correction Items
+       ========================= */
+    .ec-wrong {
+      direction: ltr;
+      text-align: left;
+      background: #fff7ed;
+      border: 1px dashed #fb923c;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #9a3412;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .ec-input {
+      direction: ltr;
+      text-align: left;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    /* =========================
+       Writing Section
+       ========================= */
+    .writing-card {
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+
+    .writing-prompt-en {
+      direction: ltr;
+      text-align: left;
+      background: var(--slate-50);
+      border-left: 4px solid var(--navy-700);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0 12px;
+      color: var(--navy-800);
+      font-size: 0.96rem;
+    }
+
+    .writing-area {
+      width: 100%;
+      min-height: 125px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 1rem;
+      line-height: 1.6;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+      background: var(--slate-50);
+      font-family: inherit;
+    }
+
+    .writing-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--slate-500);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-count-pill {
+      background: var(--slate-100);
+      color: var(--navy-800);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .writing-eval {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--amber-50);
+      border: 1px solid #fcd34d;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .writing-eval.show {
+      display: block;
+    }
+
+    /* =========================
+       Buttons & Actions
+       ========================= */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin: 28px 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal-600), var(--navy-700));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--navy-800);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-900);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy-800);
+      border: 2px solid var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy-700);
+      color: var(--navy-700);
+    }
+
+    /* =========================
+       Results Dashboard
+       ========================= */
+    #resultsCard {
+      display: none;
+      border: 2px solid var(--teal-600);
+      background: #fff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    #resultsCard.show {
+      display: block;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .results-hero {
+      background: linear-gradient(135deg, var(--navy-900), var(--teal-700));
+      color: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #5eead4;
+      line-height: 1.1;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy-800);
+    }
+
+    .cefr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .cefr-bar-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .cefr-bar-track {
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .cefr-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .note-box {
+      background: #eff6ff;
+      border-right: 4px solid var(--navy-700);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--navy-800);
+      margin-top: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.9rem;
+      margin-top: 32px;
+    }
+
+    /* =========================
+       Responsive Adjustments
+       ========================= */
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 26px 18px;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* =========================
+       Print Styles
+       ========================= */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .sticky-bar,
+      .actions-bar,
+      .quick-nav {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+      .q-item {
+        break-inside: avoid;
+      }
+      .hero {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .results-hero {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Progress Bar -->
+  <div class="sticky-bar" id="stickyBar" style="display: none;">
+    <div class="sticky-inner">
+      <div class="progress-info">
+        <span>التقدم:</span>
+        <span id="progressText">0 / 58</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="quick-nav">
+        <a href="#section1">الاختيار من متعدد (48)</a>
+        <a href="#section2">تصحيح الأخطاء (10)</a>
+        <a href="#section3">الكتابة (4)</a>
+        <a href="#resultsAnchor">النتيجة</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Hero / Welcome Screen -->
+    <header class="hero" id="welcomeScreen">
+      <div class="hero-badge">تقييم تحديد المستوى • Language Placement Assessment</div>
+      <h1>اختبار تحديد المستوى في اللغة الإنجليزية</h1>
+      <div class="hero-subtitle">إعداد د. محسن الكاشف</div>
+      <div class="reassure-box">
+        هذا التقييم ليس امتحاناً للنجاح أو الرسوب، بل هو مجرد أداة بسيطة لتحديد مستواك الحالي. ومهما كانت النتيجة، فإن الهدف الوحيد منها هو الوقوف على نقطة البداية المناسبة لنا حتى نتمكن من اختيار المنهج والخطة الأنسب لتطوير مستواك.
+      </div>
+      <div class="hero-meta" style="margin-bottom: 26px;">
+        <div class="meta-pill">📝 48 سؤال اختيار من متعدد</div>
+        <div class="meta-pill">✍️ 10 جمل تصحيح أخطاء</div>
+        <div class="meta-pill">📄 4 موضوعات كتابة</div>
+        <div class="meta-pill">⚡ تصحيح ذاتي فوري</div>
+      </div>
+      <button type="button" class="btn-start" onclick="startTest()">
+        ابدأ الآن ←
+      </button>
+    </header>
+
+    <!-- Main Test Wrapper (Hidden until Start Now is clicked) -->
+    <main id="testWrapper" class="hidden-test">
+
+    <!-- Results Anchor & Dashboard -->
+    <div id="resultsAnchor"></div>
+    <section class="card" id="resultsCard">
+      <div class="results-hero">
+        <div style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 6px;">تقرير نتيجة تحديد المستوى</div>
+        <div class="score-big" id="totalScoreDisplay">0 / 58</div>
+        <div style="font-size: 1.1rem; margin-top: 6px;" id="percentageDisplay">0%</div>
+      </div>
+
+      <div class="results-grid">
+        <div class="stat-box">
+          <div class="stat-label">التقدير العام للمستوى</div>
+          <div class="stat-value" id="cefrLevelDisplay">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">التقدير التقريبي في IELTS</div>
+          <div class="stat-value" id="ieltsBandDisplay" style="color: var(--teal-700);">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">اختيار الإجابة الصحيحة</div>
+          <div class="stat-value" id="mcqScoreDisplay">0 / 48</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">تصحيح الأخطاء</div>
+          <div class="stat-value" id="ecScoreDisplay">0 / 10</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.05rem; margin: 18px 0 10px; color: var(--navy-800);">ملخص قسم الكتابة (Writing Summary)</h3>
+      <div class="results-grid" id="writingSummaryGrid"></div>
+
+      <div class="note-box">
+        <strong>ملاحظة هامة:</strong> تم احتساب الدرجة النهائية من قسمي القواعد وتصحيح الأخطاء (58 درجة) لمساعدتنا في تحديد نقطة البداية الأنسب لك. أما تقييم الكتابة أعلاه فهو تقييم إرشادي تلقائي يعتمد على عدد الكلمات وتنوع التراكيب والروابط وعلامات الترقيم؛ وللحصول على تقييم تفصيلي للكتابة يُنصح بمراجعة إجاباتك مع مدرس مختص.
+      </div>
+
+      <div class="actions-bar" style="margin-bottom: 0;">
+        <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ طباعة / حفظ التقرير</button>
+        <button type="button" class="btn btn-outline" onclick="resetTest()">🔄 إعادة الاختبار</button>
+      </div>
+    </section>
+
+    <!-- Section 1: 48 MCQs -->
+    <section class="card" id="section1">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">1</span> اختيار الإجابة الصحيحة (Multiple Choice)</h2>
+        <span class="badge-sm">48 سؤالاً</span>
+      </div>
+      <div class="section-desc">
+        اختر الإجابة الصحيحة لإكمال كل جملة من الجمل التالية (من السؤال 1 إلى 48).
+      </div>
+      <div id="mcqContainer"></div>
+    </section>
+
+    <!-- Section 2: 10 Error Correction -->
+    <section class="card" id="section2">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">2</span> تصحيح الأخطاء (Error Correction)</h2>
+        <span class="badge-sm badge-teal">10 جمل</span>
+      </div>
+      <div class="section-desc">
+        اقرأ الجملة التي تحتوي على خطأ نحوي، ثم <strong>اكتب الجملة كاملةً بعد تصحيح الخطأ</strong> داخل المربع المخصص. يقبل المصحح التلقائي الاختصارات المعتادة (مثل don't / do not) ولا يتأثر بحالة الأحرف أو المسافات الزائدة.
+      </div>
+      <div id="ecContainer"></div>
+    </section>
+
+    <!-- Section 3: Writing Section -->
+    <section class="card" id="section3">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">3</span> الكتابة باللغة الإنجليزية (Writing Section)</h2>
+        <span class="badge-sm badge-dark">4 موضوعات</span>
+      </div>
+      <div class="section-desc">
+        اكتب فقرة قصيرة أو مقالاً موجزاً لكل موضوع. يظهر عداد الكلمات مباشرةً أسفل كل مربع، وعند الضغط على زر التصحيح ستحصل على ملاحظات تقييمية تلقائية لكل فقرة.
+      </div>
+      <div id="writingContainer"></div>
+    </section>
+
+    <!-- Submit Bar -->
+    <div class="actions-bar">
+      <button type="button" class="btn btn-primary" onclick="gradeTest()">✅ تصحيح الاختبار وعرض النتيجة</button>
+      <button type="button" class="btn btn-outline" onclick="resetTest()">🔄 مسح الإجابات وإعادة الاختبار</button>
+    </div>
+
+    </main>
+
+    <footer class="footer">
+      <strong>اختبار تحديد المستوى في اللغة الإنجليزية</strong><br />
+      إعداد د. محسن الكاشف — جميع الحقوق محفوظة للاستخدام التعليمي والتدريبي.
+    </footer>
+  </div>
+
+  <script>
+    /* ======================================================
+       1. DATA: 48 Progressive Grammar MCQs (A1 to B2)
+       ====================================================== */
+    const mcqData = [
+      // -------- A1 (1 - 12) --------
+      { id: 1, level: "A1", topic: "Verb to be", q: "I ____ a university student from Egypt.", options: ["am", "is", "are", "be"], ans: 0 },
+      { id: 2, level: "A1", topic: "Articles", q: "She wants to buy ____ umbrella because it is raining.", options: ["a", "an", "the", "some"], ans: 1 },
+      { id: 3, level: "A1", topic: "Present Simple", q: "My brother ____ to work by bus every morning.", options: ["go", "goes", "going", "is go"], ans: 1 },
+      { id: 4, level: "A1", topic: "Present Simple Negative", q: "They ____ like spicy food.", options: ["doesn't", "don't", "aren't", "isn't"], ans: 1 },
+      { id: 5, level: "A1", topic: "Pronouns", q: "This is Sarah. I met ____ at the library yesterday.", options: ["she", "her", "hers", "herself"], ans: 1 },
+      { id: 6, level: "A1", topic: "Possessive Adjectives", q: "We live in a small house. ____ garden is very nice.", options: ["We", "Us", "Our", "Ours"], ans: 2 },
+      { id: 7, level: "A1", topic: "Prepositions of Time", q: "The English class starts ____ 9 o'clock.", options: ["in", "on", "at", "to"], ans: 2 },
+      { id: 8, level: "A1", topic: "Prepositions of Place", q: "The keys are ____ the table in the kitchen.", options: ["in", "on", "at", "of"], ans: 1 },
+      { id: 9, level: "A1", topic: "There is / There are", q: "____ two supermarkets near my apartment.", options: ["There is", "There are", "It is", "They are"], ans: 1 },
+      { id: 10, level: "A1", topic: "Present Continuous", q: "Listen! The baby ____ in the bedroom.", options: ["cries", "cry", "is crying", "are crying"], ans: 2 },
+      { id: 11, level: "A1", topic: "Modal: Can", q: "____ you speak French fluently?", options: ["Do", "Are", "Can", "Is"], ans: 2 },
+      { id: 12, level: "A1", topic: "Plurals", q: "There are many ____ playing in the park.", options: ["child", "childs", "children", "childrens"], ans: 2 },
+
+      // -------- A2 (13 - 24) --------
+      { id: 13, level: "A2", topic: "Past Simple", q: "We ____ to Alexandria last summer for our holiday.", options: ["go", "went", "gone", "have gone"], ans: 1 },
+      { id: 14, level: "A2", topic: "Past Simple Question", q: "____ you finish the homework last night?", options: ["Do", "Did", "Were", "Have"], ans: 1 },
+      { id: 15, level: "A2", topic: "Past Continuous", q: "While I ____ TV, the lights suddenly went out.", options: ["watched", "am watching", "was watching", "have watched"], ans: 2 },
+      { id: 16, level: "A2", topic: "Comparatives", q: "This laptop is much ____ than the old one.", options: ["fast", "faster", "fastest", "more fast"], ans: 1 },
+      { id: 17, level: "A2", topic: "Superlatives", q: "Mount Everest is the ____ mountain in the world.", options: ["high", "higher", "highest", "most high"], ans: 2 },
+      { id: 18, level: "A2", topic: "Going to", q: "Look at those dark clouds! It ____ rain soon.", options: ["is going to", "will be", "rains", "rained"], ans: 0 },
+      { id: 19, level: "A2", topic: "Quantifiers", q: "How ____ sugar do you take in your coffee?", options: ["many", "much", "few", "a few"], ans: 1 },
+      { id: 20, level: "A2", topic: "Modal: Should", q: "You look very tired. You ____ get some rest.", options: ["should", "can't", "don't have to", "might not"], ans: 0 },
+      { id: 21, level: "A2", topic: "Modal: Mustn't", q: "Passengers ____ smoke inside the airplane.", options: ["must", "don't have to", "mustn't", "should"], ans: 2 },
+      { id: 22, level: "A2", topic: "Adverbs of Frequency", q: "She ____ arrives late for meetings; she is always on time.", options: ["always", "usually", "often", "never"], ans: 3 },
+      { id: 23, level: "A2", topic: "Present Perfect (Intro)", q: "Have you ____ visited London?", options: ["ever", "yet", "since", "ago"], ans: 0 },
+      { id: 24, level: "A2", topic: "Too / Enough", q: "He isn't old ____ to drive a car.", options: ["too", "very", "enough", "so"], ans: 2 },
+
+      // -------- B1 (25 - 36) --------
+      { id: 25, level: "B1", topic: "Present Perfect vs Past Simple", q: "I ____ in Cairo since 2018.", options: ["live", "lived", "have lived", "am living"], ans: 2 },
+      { id: 26, level: "B1", topic: "First Conditional", q: "If it rains tomorrow, we ____ the picnic.", options: ["cancel", "will cancel", "would cancel", "cancelled"], ans: 1 },
+      { id: 27, level: "B1", topic: "Second Conditional", q: "If I ____ a million dollars, I would travel around the world.", options: ["have", "had", "will have", "would have"], ans: 1 },
+      { id: 28, level: "B1", topic: "Passive Voice (Present)", q: "Arabic ____ by millions of people across the globe.", options: ["speaks", "is speaking", "is spoken", "spoke"], ans: 2 },
+      { id: 29, level: "B1", topic: "Passive Voice (Past)", q: "The ancient temple ____ more than 3,000 years ago.", options: ["built", "was built", "is built", "has built"], ans: 1 },
+      { id: 30, level: "B1", topic: "Reported Speech", q: "She told me that she ____ tired the previous day.", options: ["is", "was", "has been", "will be"], ans: 1 },
+      { id: 31, level: "B1", topic: "Relative Clauses", q: "The engineer ____ designed this bridge won an international award.", options: ["which", "who", "whose", "where"], ans: 1 },
+      { id: 32, level: "B1", topic: "Gerunds", q: "Do you enjoy ____ historical novels in your free time?", options: ["read", "to read", "reading", "to reading"], ans: 2 },
+      { id: 33, level: "B1", topic: "Infinitives", q: "They decided ____ to a bigger house near the city center.", options: ["move", "moving", "to move", "moved"], ans: 2 },
+      { id: 34, level: "B1", topic: "Used to", q: "My father ____ play football every weekend when he was young.", options: ["used to", "is used to", "uses to", "use to"], ans: 0 },
+      { id: 35, level: "B1", topic: "Modals of Deduction", q: "He has just run a marathon; he ____ be exhausted.", options: ["can't", "must", "shouldn't", "wouldn't"], ans: 1 },
+      { id: 36, level: "B1", topic: "Past Perfect", q: "By the time we arrived at the station, the train ____.", options: ["already left", "has already left", "had already left", "was leaving"], ans: 2 },
+
+      // -------- B2 (37 - 48) --------
+      { id: 37, level: "B2", topic: "Third Conditional", q: "If she had studied harder, she ____ the scholarship.", options: ["will get", "would get", "would have gotten", "had gotten"], ans: 2 },
+      { id: 38, level: "B2", topic: "Mixed Conditionals", q: "If I ____ that job offer last year, I would be living in Dubai now.", options: ["accepted", "had accepted", "would accept", "accept"], ans: 1 },
+      { id: 39, level: "B2", topic: "Wish / If only", q: "I wish I ____ how to play the piano when I was a child.", options: ["learn", "learned", "had learned", "would learn"], ans: 2 },
+      { id: 40, level: "B2", topic: "Inversion", q: "Never ____ such an inspiring lecture in my entire life.", options: ["I have heard", "have I heard", "I heard", "did I heard"], ans: 1 },
+      { id: 41, level: "B2", topic: "Inversion (Not only)", q: "Not only ____ the exam, but she also got the highest mark.", options: ["she passed", "did she pass", "passed she", "was she passing"], ans: 1 },
+      { id: 42, level: "B2", topic: "Cleft Sentences", q: "What I really need right now ____ a quiet cup of tea.", options: ["are", "is", "were", "have been"], ans: 1 },
+      { id: 43, level: "B2", topic: "Past Perfect Continuous", q: "They ____ for over two hours before the manager finally arrived.", options: ["have waited", "had been waiting", "were waiting", "waited"], ans: 1 },
+      { id: 44, level: "B2", topic: "Future Perfect", q: "By next December, I ____ my master's degree.", options: ["will finish", "am finishing", "will have finished", "have finished"], ans: 2 },
+      { id: 45, level: "B2", topic: "Advanced Passive", q: "The new hospital is expected ____ before the end of the year.", options: ["to open", "to be opened", "opening", "be opened"], ans: 1 },
+      { id: 46, level: "B2", topic: "Causative (Have something done)", q: "We are going to ____ our roof repaired next week.", options: ["make", "let", "have", "do"], ans: 2 },
+      { id: 47, level: "B2", topic: "Participle Clauses", q: "____ the report carefully, he noticed several minor errors.", options: ["Read", "Reading", "Having read", "To read"], ans: 2 },
+      { id: 48, level: "B2", topic: "Modal Perfect (Regret/Criticism)", q: "You ____ me you were going to be late; I was really worried!", options: ["must tell", "should have told", "couldn't tell", "might tell"], ans: 1 }
+    ];
+
+    /* ======================================================
+       2. DATA: 10 Progressive Error Correction Sentences
+       ====================================================== */
+    const ecData = [
+      {
+        id: 1,
+        level: "A1",
+        wrong: "She go to school every day by bus.",
+        answers: ["She goes to school every day by bus."]
+      },
+      {
+        id: 2,
+        level: "A1",
+        wrong: "They doesn't like watching horror movies.",
+        answers: ["They don't like watching horror movies.", "They do not like watching horror movies."]
+      },
+      {
+        id: 3,
+        level: "A2",
+        wrong: "Yesterday, I buy a new jacket from the mall.",
+        answers: ["Yesterday, I bought a new jacket from the mall.", "Yesterday I bought a new jacket from the mall."]
+      },
+      {
+        id: 4,
+        level: "A2",
+        wrong: "This exam is more easier than the last one.",
+        answers: ["This exam is easier than the last one."]
+      },
+      {
+        id: 5,
+        level: "B1",
+        wrong: "I have lived in this city since five years.",
+        answers: ["I have lived in this city for five years.", "I've lived in this city for five years."]
+      },
+      {
+        id: 6,
+        level: "B1",
+        wrong: "If it will rain tomorrow, we will stay at home.",
+        answers: ["If it rains tomorrow, we will stay at home.", "If it rains tomorrow we will stay at home.", "If it rains tomorrow, we'll stay at home."]
+      },
+      {
+        id: 7,
+        level: "B1",
+        wrong: "He suggested to go to the beach on Friday.",
+        answers: ["He suggested going to the beach on Friday."]
+      },
+      {
+        id: 8,
+        level: "B2",
+        wrong: "By the time we arrived, the movie already started.",
+        answers: ["By the time we arrived, the movie had already started.", "By the time we arrived the movie had already started."]
+      },
+      {
+        id: 9,
+        level: "B2",
+        wrong: "If I would have known about the traffic, I would have left earlier.",
+        answers: ["If I had known about the traffic, I would have left earlier.", "If I had known about the traffic I would have left earlier.", "If I'd known about the traffic, I would have left earlier."]
+      },
+      {
+        id: 10,
+        level: "B2",
+        wrong: "Seldom I have seen such a brilliant performance.",
+        answers: ["Seldom have I seen such a brilliant performance."]
+      }
+    ];
+
+    /* ======================================================
+       3. DATA: 4 Progressive Writing Prompts (A1 - B2)
+       ====================================================== */
+    const writingData = [
+      {
+        id: "w1",
+        level: "A1",
+        titleAr: "كتابة عن النفس",
+        promptEn: "Write a short paragraph about yourself (your name, age, job or study, hobbies, and daily routine). (Target: 30–60 words)",
+        minWords: 30,
+        maxWords: 60
+      },
+      {
+        id: "w2",
+        level: "A2",
+        titleAr: "الكتابة عن أحداث في الماضي",
+        promptEn: "Write about an interesting event or trip you had in the past. Use past tenses and time expressions. (Target: 50–90 words)",
+        minWords: 50,
+        maxWords: 90
+      },
+      {
+        id: "w3",
+        level: "B1",
+        titleAr: "التعبير عن الرأي",
+        promptEn: "Express your opinion: Do you prefer online learning or traditional classrooms? Give at least two reasons to support your view. (Target: 80–130 words)",
+        minWords: 80,
+        maxWords: 130
+      },
+      {
+        id: "w4",
+        level: "B2",
+        titleAr: "مناقشة موضوع معاصر",
+        promptEn: "Discuss the advantages and disadvantages of artificial intelligence (AI) in education and the modern workplace. Present a balanced argument and conclude with your opinion. (Target: 120–180 words)",
+        minWords: 120,
+        maxWords: 180
+      }
+    ];
+
+    /* ======================================================
+       4. NAVIGATION & RENDER FUNCTIONS
+       ====================================================== */
+    function startTest() {
+      document.getElementById("testWrapper").classList.remove("hidden-test");
+      document.getElementById("stickyBar").style.display = "block";
+      document.getElementById("section1").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderMCQs() {
+      const container = document.getElementById("mcqContainer");
+      let html = "";
+
+      mcqData.forEach((item) => {
+        const optionsHtml = item.options
+          .map(
+            (opt, idx) => `
+          <label class="option-label" id="mcq-opt-${item.id}-${idx}">
+            <input type="radio" name="mcq-${item.id}" value="${idx}" onchange="onMcqSelect(${item.id}, ${idx})" />
+            <span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+          </label>`
+          )
+          .join("");
+
+        html += `
+        <div class="q-item" id="mcq-card-${item.id}">
+          <div class="q-top">
+            <span class="q-meta">سؤال ${item.id} من ${mcqData.length}</span>
+          </div>
+          <div class="q-text">${item.id}. ${item.q}</div>
+          <div class="options-grid">${optionsHtml}</div>
+          <div class="feedback-box" id="mcq-fb-${item.id}"></div>
+        </div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderEC() {
+      const container = document.getElementById("ecContainer");
+      let html = "";
+
+      ecData.forEach((item) => {
+        html += `
+        <div class="q-item" id="ec-card-${item.id}">
+          <div class="q-top">
+            <span class="q-meta">جملة ${item.id} من ${ecData.length} • صحّح الخطأ واكتب الجملة كاملةً</span>
+          </div>
+          <div class="ec-wrong">❌ ${item.wrong}</div>
+          <input
+            type="text"
+            class="text-input ec-input"
+            id="ec-input-${item.id}"
+            placeholder="Type the FULL corrected sentence here..."
+            oninput="updateProgress()"
+          />
+          <div class="feedback-box" id="ec-fb-${item.id}"></div>
+        </div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderWriting() {
+      const container = document.getElementById("writingContainer");
+      let html = "";
+
+      writingData.forEach((item, idx) => {
+        html += `
+        <div class="writing-card" id="w-card-${item.id}">
+          <div class="q-top">
+            <strong style="font-size: 1.05rem; color: var(--navy-800);">الموضوع ${idx + 1}: ${item.titleAr}</strong>
+          </div>
+          <div class="writing-prompt-en">${item.promptEn}</div>
+          <textarea
+            class="writing-area"
+            id="${item.id}"
+            placeholder="Write your response in English here..."
+            oninput="updateWordCount('${item.id}')"
+          ></textarea>
+          <div class="writing-footer">
+            <span>الحد المستهدف: ${item.minWords} – ${item.maxWords} كلمة</span>
+            <span class="word-count-pill" id="wc-${item.id}">0 كلمة</span>
+          </div>
+          <div class="writing-eval" id="weval-${item.id}"></div>
+        </div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    /* ======================================================
+       5. INTERACTIVITY & PROGRESS
+       ====================================================== */
+    function onMcqSelect(qId, optIdx) {
+      const item = mcqData.find((x) => x.id === qId);
+      if (!item) return;
+      item.options.forEach((_, idx) => {
+        const lbl = document.getElementById(`mcq-opt-${qId}-${idx}`);
+        if (lbl) lbl.classList.toggle("selected", idx === optIdx);
+      });
+      updateProgress();
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).length;
+    }
+
+    function updateWordCount(id) {
+      const ta = document.getElementById(id);
+      const pill = document.getElementById(`wc-${id}`);
+      const wc = countWords(ta.value);
+      pill.textContent = `${wc} كلمة`;
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      mcqData.forEach((item) => {
+        if (document.querySelector(`input[name="mcq-${item.id}"]:checked`)) answered++;
+      });
+      ecData.forEach((item) => {
+        const val = document.getElementById(`ec-input-${item.id}`).value.trim();
+        if (val.length > 0) answered++;
+      });
+      const total = mcqData.length + ecData.length; // 58
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById("progressText").textContent = `${answered} / ${total}`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    /* ======================================================
+       6. SMART SENTENCE NORMALIZER (Error Correction)
+       ====================================================== */
+    function normalizeSentence(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\bdon't\b/g, "do not")
+        .replace(/\bdoesn't\b/g, "does not")
+        .replace(/\bdidn't\b/g, "did not")
+        .replace(/\bisn't\b/g, "is not")
+        .replace(/\baren't\b/g, "are not")
+        .replace(/\bwasn't\b/g, "was not")
+        .replace(/\bweren't\b/g, "were not")
+        .replace(/\bwon't\b/g, "will not")
+        .replace(/\bi'm\b/g, "i am")
+        .replace(/\bi've\b/g, "i have")
+        .replace(/\bi'd\b/g, "i had")
+        .replace(/\bwe'll\b/g, "we will")
+        .replace(/\bcan't\b/g, "cannot")
+        .replace(/[.,!?;:"()]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    /* ======================================================
+       7. WRITING HEURISTIC EVALUATOR
+       ====================================================== */
+    function evaluateWritingItem(item) {
+      const text = document.getElementById(item.id).value.trim();
+      const wc = countWords(text);
+      const evalBox = document.getElementById(`weval-${item.id}`);
+
+      if (wc === 0) {
+        evalBox.innerHTML = `<strong>تقييم إرشادي:</strong> لم يتم كتابة أي نص في هذه المهمة.`;
+        evalBox.classList.add("show");
+        return { level: item.level, titleAr: item.titleAr, wc: 0, status: "لم يُجب" };
+      }
+
+      const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 2);
+      const connectors = ["and", "but", "because", "however", "moreover", "although", "furthermore", "therefore", "finally", "firstly", "secondly", "in conclusion", "on the other hand", "for example", "while"];
+      const lower = text.toLowerCase();
+      const usedConnectors = connectors.filter((c) => lower.includes(c));
+      const startsWithCap = /^[A-Z]/.test(text);
+      const endsWithPunct = /[.!?]$/.test(text);
+
+      const tips = [];
+      if (wc < item.minWords) {
+        tips.push(`عدد الكلمات أقل من المستهدف (${wc} / ${item.minWords}). حاول إضافة المزيد من التفاصيل والأمثلة.`);
+      } else {
+        tips.push(`عدد الكلمات ممتاز ومناسب للمهمة (${wc} كلمة).`);
+      }
+
+      if (usedConnectors.length >= 2) {
+        tips.push(`استخدام جيد لأدوات الربط (${usedConnectors.slice(0, 4).join(", ")}).`);
+      } else {
+        tips.push(`حاول استخدام أدوات ربط أكثر مثل: because, however, moreover, on the other hand.`);
+      }
+
+      if (!startsWithCap || !endsWithPunct) {
+        tips.push(`تأكد من بدء الفقرة بحرف كبير (Capital Letter) وإنهاء الجمل بعلامة ترقيم.`);
+      } else {
+        tips.push(`التنسيق الأساسي (الحروف الكبيرة وعلامات الترقيم) سليم.`);
+      }
+
+      if (sentences.length < 2) {
+        tips.push(`حاول تقسيم أفكارك إلى أكثر من جملة لتوضيح المعنى.`);
+      }
+
+      evalBox.innerHTML = `<strong>ملاحظات التقييم الإرشادي:</strong><ul style="margin: 6px 18px 0 0;">${tips.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+      evalBox.classList.add("show");
+
+      return {
+        titleAr: item.titleAr,
+        wc,
+        status: wc >= item.minWords ? "مكتمل" : "موجز"
+      };
+    }
+
+    /* ======================================================
+       8. GRADE TEST & DISPLAY RESULTS
+       ====================================================== */
+    function gradeTest() {
+      let mcqScore = 0;
+      let ecScore = 0;
+
+      // Grade 48 MCQs
+      mcqData.forEach((item) => {
+        const card = document.getElementById(`mcq-card-${item.id}`);
+        const fb = document.getElementById(`mcq-fb-${item.id}`);
+        const checked = document.querySelector(`input[name="mcq-${item.id}"]:checked`);
+
+        card.classList.remove("correct", "incorrect");
+        item.options.forEach((_, idx) => {
+          const lbl = document.getElementById(`mcq-opt-${item.id}-${idx}`);
+          lbl.classList.remove("is-correct-choice", "is-wrong-choice");
+        });
+
+        const correctOptText = item.options[item.ans];
+
+        if (checked) {
+          const val = parseInt(checked.value, 10);
+          if (val === item.ans) {
+            mcqScore++;
+            card.classList.add("correct");
+            document.getElementById(`mcq-opt-${item.id}-${val}`).classList.add("is-correct-choice");
+            fb.className = "feedback-box show feedback-ok";
+            fb.innerHTML = `✅ إجابة صحيحة!`;
+          } else {
+            card.classList.add("incorrect");
+            document.getElementById(`mcq-opt-${item.id}-${val}`).classList.add("is-wrong-choice");
+            document.getElementById(`mcq-opt-${item.id}-${item.ans}`).classList.add("is-correct-choice");
+            fb.className = "feedback-box show feedback-err";
+            fb.innerHTML = `❌ إجابة غير صحيحة. الإجابة الصحيحة هي: <span class="feedback-en">${String.fromCharCode(65 + item.ans)}. ${correctOptText}</span>`;
+          }
+        } else {
+          card.classList.add("incorrect");
+          document.getElementById(`mcq-opt-${item.id}-${item.ans}`).classList.add("is-correct-choice");
+          fb.className = "feedback-box show feedback-err";
+          fb.innerHTML = `⚠️ لم يتم اختيار إجابة. الإجابة الصحيحة هي: <span class="feedback-en">${String.fromCharCode(65 + item.ans)}. ${correctOptText}</span>`;
+        }
+      });
+
+      // Grade 10 Error Correction
+      ecData.forEach((item) => {
+        const card = document.getElementById(`ec-card-${item.id}`);
+        const input = document.getElementById(`ec-input-${item.id}`);
+        const fb = document.getElementById(`ec-fb-${item.id}`);
+        const userNorm = normalizeSentence(input.value);
+        const validNorms = item.answers.map(normalizeSentence);
+
+        card.classList.remove("correct", "incorrect");
+
+        if (userNorm && validNorms.includes(userNorm)) {
+          ecScore++;
+          card.classList.add("correct");
+          fb.className = "feedback-box show feedback-ok";
+          fb.innerHTML = `✅ تصحيح ممتاز! الجملة النموذجية: <span class="feedback-en">${item.answers[0]}</span>`;
+        } else {
+          card.classList.add("incorrect");
+          fb.className = "feedback-box show feedback-err";
+          fb.innerHTML = `❌ غير مطابق. التصحيح الصحيح: <span class="feedback-en">${item.answers[0]}</span>`;
+        }
+      });
+
+      // Evaluate Writing
+      const writingSummaries = writingData.map(evaluateWritingItem);
+
+      // Total Score & General Placement Mapping
+      const totalScore = mcqScore + ecScore; // out of 58
+      const totalMax = mcqData.length + ecData.length; // 58
+      const pct = Math.round((totalScore / totalMax) * 100);
+
+      let cefr = "A1 (مبتدئ)";
+      let ielts = "2.0 – 3.0";
+
+      if (pct >= 85) {
+        cefr = "B2 (فوق المتوسط)";
+        ielts = "6.0 – 6.5";
+      } else if (pct >= 72) {
+        cefr = "B1+ (متوسط مرتفع)";
+        ielts = "5.0 – 5.5";
+      } else if (pct >= 58) {
+        cefr = "B1 (متوسط)";
+        ielts = "4.5 – 5.0";
+      } else if (pct >= 42) {
+        cefr = "A2 (فوق المبتدئ)";
+        ielts = "3.5 – 4.0";
+      }
+
+      // Update Results Card
+      document.getElementById("totalScoreDisplay").textContent = `${totalScore} / ${totalMax}`;
+      document.getElementById("percentageDisplay").textContent = `النسبة المئوية: ${pct}%`;
+      document.getElementById("cefrLevelDisplay").textContent = cefr;
+      document.getElementById("ieltsBandDisplay").textContent = `Band ${ielts}`;
+      document.getElementById("mcqScoreDisplay").textContent = `${mcqScore} / ${mcqData.length}`;
+      document.getElementById("ecScoreDisplay").textContent = `${ecScore} / ${ecData.length}`;
+
+      // Writing Summary Cards
+      document.getElementById("writingSummaryGrid").innerHTML = writingSummaries
+        .map(
+          (w) => `<div class="stat-box" style="padding:12px;">
+            <div class="stat-label">${w.titleAr}</div>
+            <div class="stat-value" style="font-size:1.15rem;">${w.wc} كلمة</div>
+            <div style="font-size:0.82rem; color:var(--slate-500); margin-top:2px;">الحالة: ${w.status}</div>
+          </div>`
+        )
+        .join("");
+
+      const resultsCard = document.getElementById("resultsCard");
+      resultsCard.classList.add("show");
+      document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ======================================================
+       9. RESET TEST
+       ====================================================== */
+    function resetTest() {
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll(".option-label").forEach((l) => l.classList.remove("selected", "is-correct-choice", "is-wrong-choice"));
+      document.querySelectorAll(".q-item").forEach((c) => c.classList.remove("correct", "incorrect"));
+      document.querySelectorAll(".feedback-box").forEach((f) => {
+        f.className = "feedback-box";
+        f.innerHTML = "";
+      });
+      ecData.forEach((item) => {
+        document.getElementById(`ec-input-${item.id}`).value = "";
+      });
+      writingData.forEach((item) => {
+        document.getElementById(item.id).value = "";
+        updateWordCount(item.id);
+        const ev = document.getElementById(`weval-${item.id}`);
+        ev.classList.remove("show");
+        ev.innerHTML = "";
+      });
+      document.getElementById("resultsCard").classList.remove("show");
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initialize on load
+    renderMCQs();
+    renderEC();
+    renderWriting();
+    updateProgress();
+  </script>
+</body>
+</html>
